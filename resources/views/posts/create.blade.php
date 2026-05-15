@@ -151,6 +151,24 @@
     }
 
     .btn-submit:hover { background: #3a3a36; transform: translateY(-1px); }
+    select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #1a1a18;
+      background: #faf9f7;
+      border: 1px solid #e8e5df;
+      border-radius: 8px;
+      padding: 12px 16px;
+      width: 100%;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    select:focus {
+      border-color: #1a1a18;
+      box-shadow: 0 0 0 3px rgba(26,26,24,.07);
+    }
   </style>
 </head>
 <body>
@@ -178,11 +196,18 @@
             <textarea id="content" name="content" placeholder="Write your post content here..."></textarea>
           </div>
         </div>
-         <div class="card-body">
-            <label for="created_by">created by</label>
-              <input type="text" id="created_by" name="created_by" placeholder="Enter your name" >
-          </div>
+        
+        <div class="card-body">
+        <div class="field">
+          <label for="author_id">Created by</label>
+          <select id="author_id" name="author_id">
+            <option value="" disabled selected>Select a user</option>
+            @foreach ($users as $user)
+              <option value="{{ $user->id }}">{{ $user->name }}</option>
+            @endforeach
+          </select>
         </div>
+      </div>
 
         <div class="card-footer">
           <a href="/posts" class="btn-cancel">Cancel</a>

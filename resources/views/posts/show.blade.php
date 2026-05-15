@@ -145,18 +145,24 @@
         <div class="meta">
           <div class="meta-item">
             <label>Written by</label>
-            <span>{{ $post['created_by'] }}</span>
+            <span>{{ $post['author_id'] }}</span>
           </div>
           <div class="meta-item">
             <label>Published</label>
-            <span>{{ $post['created_at'] }}</span>
+            <span>{{ \Carbon\Carbon::parse($post['created_at'])->toRfc7231String(); }}</span>
           </div>
         </div>
       </div>
 
       <div class="card-footer">
         <a href="/posts/{{ $post['id'] }}/edit" class="btn btn-edit">Edit post</a>
-        <a href="/posts/{{ $post['id'] }}/delete" class="btn btn-delete">Delete post</a>
+        <form action="/posts/{{ $post['id'] }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this post? This action can be undone later ');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-delete">
+                    Delete 
+                </button>
+        </form>
       </div>
     </div>
 

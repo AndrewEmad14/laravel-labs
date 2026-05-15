@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Posts</title>
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap');
 
@@ -178,14 +179,14 @@
 
         @foreach ($posts as $post)
         <tr>
-          <td class="td-id">{{ $post['id'] }}</td>
-          <td class="td-title">{{ $post['title'] }}</td>
-          <td class="td-content">{{ $post['created_by'] }}</td>
-          <td class="td-content">{{ $post['created_at'] }}</td>
+          <td class="td-id">{{ $post->id }}</td>
+          <td class="td-title">{{ $post->title }}</td>
+          <td class="td-content">{{ $post->author_id }}</td>
+          <td class="td-content">{{ \Carbon\Carbon::parse($post->created_at)->toRfc7231String(); }}</td>
           <td class="td-actions">
-            <a href="/posts/{{ $post['id'] }}" class="btn btn-view">View</a>
-            <a href="/posts/{{ $post['id'] }}/edit" class="btn btn-edit">Edit</a>
-            <form action="/posts/{{ $post['id'] }}" method="POST" style="display: inline;">
+            <a href="/posts/{{ $post->id }}" class="btn btn-view">View</a>
+            <a href="/posts/{{ $post->id }}/edit" class="btn btn-edit">Edit</a>
+            <form action={{ route('posts.destroy',$post)  }} method="POST" style="display: inline;"  onsubmit="return confirm('Are you sure you want to delete this post? This action can be undone later ');">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-delete">
@@ -198,7 +199,16 @@
 
       </tbody>
     </table>
-
+    <div class="mt-7 gap-5 p-5 flex justify-center gap-4">
+            {{ $posts->links() }}
+    </div>
+    <form action={{ route('posts.restore')}} method="POST" style="display: inline;"  onsubmit="return confirm('Are you sure you want to restore all posts ?  ');">
+                @csrf
+                @method('PUT')
+                <button type="submit" class="btn btn-view">
+                    Restore 
+                </button>
+    </form>
   </div>
 </body>
 </html>
