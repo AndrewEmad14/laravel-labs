@@ -191,23 +191,32 @@
           <div class="field">
             <label for="title">Title</label>
             <input type="text" id="title" name="title" placeholder="Enter post title" value="{{ old('title', $post['title']) }}">
+                @error('title')
+                <div class="alert alert-danger">{{ $message }}</div>
+            @enderror
           </div>
 
           <div class="field">
             <label for="content">Content</label>
             <textarea id="content" name="content" placeholder="Write your post content here...">{{ old('content', $post['content']) }}</textarea>
+              @error('content')
+                <div class="alert alert-danger">{{ $message }}</div>
+          @enderror
           </div>
 
         <div class="card-body">
           <div class="field">
             <label for="author_id">Created by</label>
             <select id="author_id" name="author_id">
-              <option value="" disabled selected>Select a user</option>
+              <option value={{ $post->author_id }} >  {{ $users->firstWhere('id', $post->author_id)->name ?? 'Unknown Author' }}</option>
               @foreach ($users as $user)
                 <option value="{{ $user->id }}">{{ $user->name }}</option>
               @endforeach
             </select>
           </div>
+           @error('author_id')
+                <div class="alert alert-danger">{{ $message }}</div>
+          @enderror
         </div>
 
         <div class="card-footer">

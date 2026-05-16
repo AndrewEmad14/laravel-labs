@@ -188,13 +188,20 @@
         <div class="card-body">
           <div class="field">
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" placeholder="Enter post title" >
+             <input type="text" id="title" name="title" placeholder="Enter post title" value="{{ old('title', "") }}">
+            @error('title')
+                <div class="alert alert-danger">{{ $message }}</div>
+            @enderror
           </div>
 
+          
           <div class="field">
             <label for="content">Content</label>
-            <textarea id="content" name="content" placeholder="Write your post content here..."></textarea>
+            <textarea id="content" name="content" placeholder="Write your post content here...">{{ old('content', "") }}</textarea>
           </div>
+          @error('content')
+                <div class="alert alert-danger">{{ $message }}</div>
+          @enderror
         </div>
         
         <div class="card-body">
@@ -206,6 +213,9 @@
               <option value="{{ $user->id }}">{{ $user->name }}</option>
             @endforeach
           </select>
+           @error('author_id')
+                <div class="alert alert-danger">{{ $message }}</div>
+          @enderror
         </div>
       </div>
 

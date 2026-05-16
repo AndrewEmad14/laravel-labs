@@ -5,21 +5,34 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Cviebrock\EloquentSluggable\Sluggable;
 
 class Post extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use Sluggable;
     protected $fillable = ['title', 'content', 'author_id']; //for mass assignment
 
-    // protected $guarded = [];
-
-    // protected $hidden = [];
 
     public function author():BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
     }
-   
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug'; 
+    }
+
 
 }

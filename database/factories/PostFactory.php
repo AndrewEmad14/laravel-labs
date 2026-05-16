@@ -18,7 +18,7 @@ class PostFactory extends Factory
      */
     public function definition(): array
     {
-          return [
+        return [
             'title' => $this->faker->sentence(),
             'content' => $this->faker->paragraph(),
             'author_id' => User::factory(),

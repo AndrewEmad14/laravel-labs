@@ -155,7 +155,7 @@
       </div>
 
       <div class="card-footer">
-        <a href="/posts/{{ $post['id'] }}/edit" class="btn btn-edit">Edit post</a>
+        <a href=href={{route('posts.edit', $post)}} class="btn btn-edit">Edit post</a>
         <form action="/posts/{{ $post['id'] }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this post? This action can be undone later ');">
                 @csrf
                 @method('DELETE')

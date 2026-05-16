@@ -69,7 +69,24 @@
     .btn-create:hover { background: #3a3a36; transform: translateY(-1px); }
 
     .btn-create::before { content: '+'; font-size: 18px; line-height: 1; }
+    .btn-trash {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #28743f;
+      color: #f5f3ee;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 100px;
+      letter-spacing: .02em;
+      transition: background .2s, transform .15s;
+    }
 
+    .btn-trash:hover { background: #3a3a36; transform: translateY(-1px); }
+
+    .btn-trash::before { content: '+'; font-size: 18px; line-height: 1; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -163,6 +180,8 @@
     <header>
       <h1><span>All entries</span>Posts</h1>
       <a href="/posts/create" class="btn-create">Create post</a>
+      <a href="/posts/trash" class="btn-trash">Trash Bin</a>
+
     </header>
 
     <table>
@@ -170,6 +189,7 @@
         <tr>
           <th>#</th>
           <th>Title</th>
+          <th>Slug-Title</th>
           <th>Created by</th>
           <th>Created At</th>
           <th>Actions</th>
@@ -181,11 +201,12 @@
         <tr>
           <td class="td-id">{{ $post->id }}</td>
           <td class="td-title">{{ $post->title }}</td>
+          <td class="td-title">{{ $post->slug }}</td>
           <td class="td-content">{{ $post->author_id }}</td>
           <td class="td-content">{{ \Carbon\Carbon::parse($post->created_at)->toRfc7231String(); }}</td>
           <td class="td-actions">
-            <a href="/posts/{{ $post->id }}" class="btn btn-view">View</a>
-            <a href="/posts/{{ $post->id }}/edit" class="btn btn-edit">Edit</a>
+            <a href={{route('posts.show', $post)}} class="btn btn-view">View</a>
+            <a href={{route('posts.edit', $post)}} class="btn btn-edit">Edit</a>
             <form action={{ route('posts.destroy',$post)  }} method="POST" style="display: inline;"  onsubmit="return confirm('Are you sure you want to delete this post? This action can be undone later ');">
                 @csrf
                 @method('DELETE')
@@ -202,13 +223,7 @@
     <div class="mt-7 gap-5 p-5 flex justify-center gap-4">
             {{ $posts->links() }}
     </div>
-    <form action={{ route('posts.restore')}} method="POST" style="display: inline;"  onsubmit="return confirm('Are you sure you want to restore all posts ?  ');">
-                @csrf
-                @method('PUT')
-                <button type="submit" class="btn btn-view">
-                    Restore 
-                </button>
-    </form>
+  
   </div>
 </body>
 </html>
