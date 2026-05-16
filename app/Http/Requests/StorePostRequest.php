@@ -22,7 +22,7 @@ class StorePostRequest extends FormRequest
      */
     public function rules(): array
     {
-         return [
+        return [
             'title' => ['bail','required', 'unique:posts', 'min:3',new NoSpecialCharachters], //bail is per field.
             'content' => ['required', 'min:10'],
             'image'   => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
