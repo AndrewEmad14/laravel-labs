@@ -1,3 +1,5 @@
+<x-app-layout>
+   
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -206,7 +208,10 @@
           <td class="td-content">{{ \Carbon\Carbon::parse($post->created_at)->toRfc7231String(); }}</td>
           <td class="td-actions">
             <a href={{route('posts.show', $post)}} class="btn btn-view">View</a>
-            <a href={{route('posts.edit', $post)}} class="btn btn-edit">Edit</a>
+            @can('update', $post)
+                <a href="{{ route('posts.edit', $post) }}" class="btn btn-edit">Edit</a>
+            @endcan
+            @can('update', $post)
             <form action={{ route('posts.destroy',$post)  }} method="POST" style="display: inline;"  onsubmit="return confirm('Are you sure you want to delete this post? This action can be undone later ');">
                 @csrf
                 @method('DELETE')
@@ -214,6 +219,7 @@
                     Delete 
                 </button>
             </form>
+            @endcan
           </td>
         </tr>
         @endforeach
@@ -227,3 +233,5 @@
   </div>
 </body>
 </html>
+</x-app-layout>
+   

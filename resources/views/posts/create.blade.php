@@ -1,3 +1,4 @@
+<x-app-layout>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -169,6 +170,41 @@
       border-color: #1a1a18;
       box-shadow: 0 0 0 3px rgba(26,26,24,.07);
     }
+        .upload-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #faf9f7;
+      border: 2px dashed #e8e5df;
+      border-radius: 8px;
+      padding: 28px 16px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+
+    .upload-btn:hover {
+      border-color: #1a1a18;
+      background: #f5f3ee;
+    }
+
+    .upload-icon {
+      font-size: 22px;
+      color: #aaa;
+    }
+
+    .upload-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a18;
+    }
+
+    .upload-hint {
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: .04em;
+    }
   </style>
 </head>
 <body>
@@ -182,7 +218,7 @@
         <h1>Create Post</h1>
       </div>
 
-      <form action="{{ route('posts.store') }}" method="POST">
+      <form action="{{ route('posts.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="card-body">
@@ -203,21 +239,21 @@
                 <div class="alert alert-danger">{{ $message }}</div>
           @enderror
         </div>
-        
-        <div class="card-body">
         <div class="field">
-          <label for="author_id">Created by</label>
-          <select id="author_id" name="author_id">
-            <option value="" disabled selected>Select a user</option>
-            @foreach ($users as $user)
-              <option value="{{ $user->id }}">{{ $user->name }}</option>
-            @endforeach
-          </select>
-           @error('author_id')
-                <div class="alert alert-danger">{{ $message }}</div>
+          <label for="image">Image</label>
+          <label for="image" class="upload-btn">
+            <span class="upload-icon">↑</span>
+            <span class="upload-text">Choose an image</span>
+            <span class="upload-hint">PNG, JPG up to 10MB</span>
+          </label>
+          <input type="file" id="image" name="image" accept="image/*" style="display:none;" onchange="this.previousElementSibling.querySelector('.upload-text').textContent = this.files[0]?.name || 'Choose an image'">
+          @error('image')
+            <div class="alert alert-danger">{{ $message }}</div>
           @enderror
         </div>
-      </div>
+        </div>
+        
+
 
         <div class="card-footer">
           <a href="/posts" class="btn-cancel">Cancel</a>
@@ -229,3 +265,4 @@
   </div>
 </body>
 </html>
+</x-app-layout>

@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Rules\FirstLetterUppercase;
+use App\Rules\NoSpecialCharachters;
 
 class UpdatePostRequest extends FormRequest
 {
@@ -25,9 +25,10 @@ class UpdatePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['bail','required', Rule::unique('posts')->ignore($this->post->id), 'min:3',new FirstLetterUppercase],
+            'title' => ['bail','required', 'unique:posts', 'min:3',new NoSpecialCharachters], //bail is per field.
             'content' => ['required', 'min:10'],
-            'author_id'=>['required','exists:users,id']
+            'image'   => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        
         ];
     }
 }

@@ -1,3 +1,4 @@
+<x-app-layout>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -204,6 +205,7 @@
       <tbody>
 
         @foreach ($posts as $post)
+         @can('restore', $post)
         <tr>
           <td class="td-id">{{ $post->id }}</td>
           <td class="td-title">{{ $post->title }}</td>
@@ -219,6 +221,7 @@
            
           </td>
         </tr>
+         @endcan
         @endforeach
 
       </tbody>
@@ -231,3 +234,4 @@
   </div>
 </body>
 </html>
+</x-app-layout>

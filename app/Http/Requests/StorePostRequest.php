@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Rules\FirstLetterUppercase;
+use App\Rules\NoSpecialCharachters;
 class StorePostRequest extends FormRequest
 {
     /**
@@ -23,9 +23,10 @@ class StorePostRequest extends FormRequest
     public function rules(): array
     {
          return [
-            'title' => ['bail','required', 'unique:posts', 'min:3',new FirstLetterUppercase], //bail is per field.
+            'title' => ['bail','required', 'unique:posts', 'min:3',new NoSpecialCharachters], //bail is per field.
             'content' => ['required', 'min:10'],
-            'author_id'=>['required','exists:users,id']
+            'image'   => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            // 'author_id'=>['required','exists:users,id']
         ];
     }
 }

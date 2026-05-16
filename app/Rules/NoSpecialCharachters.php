@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
 
-class FirstLetterUppercase implements ValidationRule
+class NoSpecialCharachters implements ValidationRule
 {
     /**
      * Run the validation rule.
@@ -15,9 +15,11 @@ class FirstLetterUppercase implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $first_letter = strtoupper($value[0]);
-        if ($first_letter !== $value[0]) {
-            $fail('The :attribute  frist letter must be uppercase.');
+        $no_special ="/^[a-zA-Z0-9\s]+$/";
+        
+        if (!preg_match($no_special,$value)) {
+            $fail('The :attribute  must not contain special characters');
         }
     }
 }
+
