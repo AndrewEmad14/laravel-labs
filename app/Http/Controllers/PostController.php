@@ -13,7 +13,7 @@ use App\Http\Requests\StorePostRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
-
+use App\Http\Resources\PostResource;
 
 class PostController extends Controller
 {
@@ -21,8 +21,8 @@ class PostController extends Controller
 
     public function index()
     {   
-        $posts = Post::paginate(10);
-        return view('posts.index', ['posts' => $posts] );
+        $posts = Post::with('author')->paginate(10);
+        return PostResource::collection($posts);
     } 
   
     public function show(Post $post)
